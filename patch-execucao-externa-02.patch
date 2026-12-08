@@ -1,0 +1,17 @@
+From de6ef52a99a07cf713bf8f8a8e91583e1ce0fad4 Mon Sep 17 00:00:00 2001
+From: Muse <muse@local>
+Date: Tue, 8 Dec 2026 20:33:50 -0300
+Subject: [PATCH] Corrige nome do arquivo StoreRaking para StoreRanking
+
+---
+ src/components/home/{StoreRaking.jsx => StoreRanking.jsx} | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ rename src/components/home/{StoreRaking.jsx => StoreRanking.jsx} (100%)
+
+diff --git a/src/components/home/StoreRaking.jsx b/src/components/home/StoreRanking.jsx
+similarity index 100%
+rename from src/components/home/StoreRaking.jsx
+rename to src/components/home/StoreRanking.jsx
+-- 
+2.43.0
+
