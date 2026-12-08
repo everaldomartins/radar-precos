@@ -1,0 +1,69 @@
+From 97a81b2b1fece2f73f7669d1cdb2252c8e11843b Mon Sep 17 00:00:00 2001
+From: Muse <muse@local>
+Date: Tue, 8 Dec 2026 22:32:38 +0000
+Subject: [PATCH] =?UTF-8?q?Corrige=20execu=C3=A7=C3=A3o=20local:=20renomei?=
+ =?UTF-8?q?a=20arquivos=20.js=20com=20JSX=20para=20.jsx,=20corrige=20Botto?=
+ =?UTF-8?q?mMav=20para=20BottomNav=20e=20reexporta=20Toaster=20em=20sonner?=
+ =?UTF-8?q?.jsx?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- src/lib/AuthContext.js -> AuthContext.jsx (JSX com extensão .js quebrava o SSR com PARSE_ERROR)
+- src/lib/authReturnTo.js -> authReturnTo.jsx (mesmo motivo)
+- src/components/BottomMav.jsx -> BottomNav.jsx (erro de digitação; AppShell importa BottomNav)
+- src/components/ui/sonner.jsx: conteúdo era o do Slider; agora reexporta Toaster de ./toaster
+
+Pendentes (não corrigíveis pelo git): avatar.jsx, badge.jsx, separator.jsx e tooltip.jsx estão com conteúdo trocado e precisam ser recopidados do editor do Base44.
+---
+ .../{BottomMav.jsx => BottomNav.jsx}          |  0
+ src/components/ui/sonner.jsx                  | 22 +------------------
+ src/lib/{AuthContext.js => AuthContext.jsx}   |  0
+ src/lib/{authReturnTo.js => authReturnTo.jsx} |  0
+ 4 files changed, 1 insertion(+), 21 deletions(-)
+ rename src/components/{BottomMav.jsx => BottomNav.jsx} (100%)
+ rename src/lib/{AuthContext.js => AuthContext.jsx} (100%)
+ rename src/lib/{authReturnTo.js => authReturnTo.jsx} (100%)
+
+diff --git a/src/components/BottomMav.jsx b/src/components/BottomNav.jsx
+similarity index 100%
+rename from src/components/BottomMav.jsx
+rename to src/components/BottomNav.jsx
+diff --git a/src/components/ui/sonner.jsx b/src/components/ui/sonner.jsx
+index 6062ce5..483e1a6 100644
+--- a/src/components/ui/sonner.jsx
++++ b/src/components/ui/sonner.jsx
+@@ -1,21 +1 @@
+-import * as React from "react"
+-import * as SliderPrimitive from "@radix-ui/react-slider"
+-
+-import { cn } from "@/lib/utils"
+-
+-const Slider = React.forwardRef(({ className, ...props }, ref) => (
+-  <SliderPrimitive.Root
+-    ref={ref}
+-    className={cn("relative flex w-full touch-none select-none items-center", className)}
+-    {...props}>
+-    <SliderPrimitive.Track
+-      className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-primary/20">
+-      <SliderPrimitive.Range className="absolute h-full bg-primary" />
+-    </SliderPrimitive.Track>
+-    <SliderPrimitive.Thumb
+-      className="block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
+-  </SliderPrimitive.Root>
+-))
+-Slider.displayName = SliderPrimitive.Root.displayName
+-
+-export { Slider }
++export { Toaster } from "./toaster";
+diff --git a/src/lib/AuthContext.js b/src/lib/AuthContext.jsx
+similarity index 100%
+rename from src/lib/AuthContext.js
+rename to src/lib/AuthContext.jsx
+diff --git a/src/lib/authReturnTo.js b/src/lib/authReturnTo.jsx
+similarity index 100%
+rename from src/lib/authReturnTo.js
+rename to src/lib/authReturnTo.jsx
+-- 
+2.43.0
+
