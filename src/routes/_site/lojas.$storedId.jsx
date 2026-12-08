@@ -5,7 +5,7 @@ import { CATEGORY_LABEL } from "@/lib/categories";
 import { STORE_TYPE_LABEL } from "@/lib/labels";
 import { getStorePage } from "@/lib/server-fns";
 
-export const Route = createFileRoute("/_site/loja/$storeId")({
+export const Route = createFileRoute("/_site/lojas/$storedId")({
   loader: async ({ params }) => {
     const data = await getStorePage({ data: { storeId: params.storeId } });
     if (!data) throw notFound();
