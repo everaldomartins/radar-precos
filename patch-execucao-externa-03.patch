@@ -1,0 +1,35 @@
+From 3a52d7698e4d6ec7d0946c5bf835e3995dddb1f2 Mon Sep 17 00:00:00 2001
+From: Muse <muse@local>
+Date: Tue, 8 Dec 2026 20:49:41 -0300
+Subject: [PATCH] Adiciona middleware CSRF para server functions
+
+---
+ src/start.js | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/src/start.js b/src/start.js
+index bb4755f..ba62a71 100644
+--- a/src/start.js
++++ b/src/start.js
+@@ -1,10 +1,16 @@
+-import { createStart } from "@tanstack/react-start";
++import { createStart, createCsrfMiddleware } from "@tanstack/react-start";
+ import { authMiddleware, base44RequestMiddleware } from "@/lib/auth-middleware";
+ import { errorCaptureFunctionMiddleware, errorCaptureRequestMiddleware } from "@/lib/error-capture";
+ 
+ // Every server function and server route gets `context.getBase44()`, acting as the visitor.
+ // Error capture goes first, so it sees what the other middlewares and the handlers throw.
++// CSRF protection for server functions only (filter: 'serverFn') — the /api/*
++// routes (promocoes/lojas, with x-api-key) are server routes and are not affected.
++const csrfMiddleware = createCsrfMiddleware({
++  filter: (ctx) => ctx.handlerType === "serverFn",
++});
++
+ export const startInstance = createStart(() => ({
+-  requestMiddleware: [errorCaptureRequestMiddleware, base44RequestMiddleware],
++  requestMiddleware: [errorCaptureRequestMiddleware, base44RequestMiddleware, csrfMiddleware],
+   functionMiddleware: [errorCaptureFunctionMiddleware, authMiddleware],
+ }));
+-- 
+2.43.0
+
