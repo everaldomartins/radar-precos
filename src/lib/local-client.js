@@ -65,7 +65,10 @@ async function persist(name) {
 
 const db = {
   Store: structuredClone(storesData),
-  PriceCapture: structuredClone(promocoesData),
+  PriceCapture: structuredClone(promocoesData).map((item) => ({
+    ...item,
+    offer_until: item.offer_until ?? "",
+  })),
   Flyer: structuredClone(folhetosData),
   User: [LOCAL_USER],
 };
