@@ -1,0 +1,102 @@
+[
+  {
+    "id": "6b159a5ce09b6af4fbe02f2b",
+    "name": "Lopes Supermercados",
+    "type": "supermercado",
+    "city": "São Paulo",
+    "active": true,
+    "neighborhood": "",
+    "address": "",
+    "created_date": "2026-12-12T12:52:00-03:00"
+  },
+  {
+    "id": "6b159a5ce09b6af4fbe02f2c",
+    "name": "Extra",
+    "type": "supermercado",
+    "city": "São Paulo",
+    "active": true,
+    "neighborhood": "",
+    "address": "",
+    "created_date": "2026-12-12T12:52:00-03:00"
+  },
+  {
+    "id": "6b159a5ce09b6af4fbe02f2d",
+    "name": "Assaí Atacadista",
+    "type": "atacado",
+    "city": "São Paulo",
+    "active": true,
+    "neighborhood": "",
+    "address": "",
+    "created_date": "2026-12-12T12:52:00-03:00"
+  },
+  {
+    "id": "6b159a5ce09b6af4fbe02f2e",
+    "name": "Chama Supermercados",
+    "type": "supermercado",
+    "city": "São Paulo",
+    "active": true,
+    "neighborhood": "",
+    "address": "",
+    "created_date": "2026-12-12T12:52:00-03:00"
+  },
+  {
+    "id": "6b15b3a7c72fbea081a42adf",
+    "name": "Drogasil",
+    "type": "farmacia",
+    "city": "São Paulo",
+    "active": true,
+    "neighborhood": "",
+    "address": "",
+    "created_date": "2026-12-12T12:52:00-03:00"
+  },
+  {
+    "id": "6b15a7ae7dbfcd03a250cad2",
+    "name": "Bauducco",
+    "type": "outro",
+    "city": "São Paulo",
+    "active": true,
+    "neighborhood": "",
+    "address": "",
+    "created_date": "2026-12-12T12:52:00-03:00"
+  },
+  {
+    "id": "6b16c64d7f35ebc0f4cdc47d",
+    "name": "Higas Supermercados",
+    "type": "supermercado",
+    "city": "São Paulo",
+    "active": true,
+    "neighborhood": "",
+    "address": "",
+    "created_date": "2026-12-12T12:52:00-03:00"
+  },
+  {
+    "id": "6b16c64d7f35ebc0f4cdc47e",
+    "name": "Rossi Supermercados",
+    "type": "supermercado",
+    "city": "São Paulo",
+    "active": true,
+    "neighborhood": "",
+    "address": "",
+    "created_date": "2026-12-12T12:52:00-03:00"
+  },
+  {
+    "id": "6b16c64d7f35ebc0f4cdc47f",
+    "name": "DrogaLeste",
+    "type": "farmacia",
+    "city": "São Paulo",
+    "active": true,
+    "neighborhood": "",
+    "address": "",
+    "created_date": "2026-12-12T12:52:00-03:00"
+  },
+  {
+    "id": "6b19fb951ab8c4c3b42f031a",
+    "name": "Açougue Big Meat",
+    "type": "acougue",
+    "city": "São Paulo",
+    "active": true,
+    "neighborhood": "",
+    "address": "",
+    "created_date": "2026-12-12T12:52:00-03:00"
+  }
+]

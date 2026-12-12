@@ -1,0 +1,1321 @@
+diff --git a/src/api/base44Client.js b/src/api/base44Client.js
+index 93a6c96..e8ea89d 100644
+--- a/src/api/base44Client.js
++++ b/src/api/base44Client.js
+@@ -1,6 +1,5 @@
+-import { createClient } from "@base44/sdk";
+-import { getAppParams } from "@/lib/app-params";
++// Modo local: sem Base44. O cliente lê os JSON em src/data/ mantendo a mesma
++// interface que as telas já usam. Ver src/lib/local-client.js.
++import { localClient } from "@/lib/local-client";
+ 
+-const { appId, token, functionsVersion, appBaseUrl } = getAppParams();
+-
+-export const base44 = createClient({ appId, token: token ?? undefined, functionsVersion, serverUrl: "", appBaseUrl });
++export const base44 = localClient;
+diff --git a/src/data/folhetos.json b/src/data/folhetos.json
+new file mode 100644
+index 0000000..0637a08
+--- /dev/null
++++ b/src/data/folhetos.json
+@@ -0,0 +1 @@
++[]
+\ No newline at end of file
+diff --git a/src/data/promocoes.json b/src/data/promocoes.json
+new file mode 100644
+index 0000000..36b8dfa
+--- /dev/null
++++ b/src/data/promocoes.json
+@@ -0,0 +1,989 @@
++[
++  {
++    "id": "promo-0001",
++    "store_id": "6b159a5ce09b6af4fbe02f2b",
++    "product_name": "Leite Integral",
++    "product_key": "leite-integral",
++    "brand": "Quatá",
++    "unit": "1 L",
++    "price": 4.59,
++    "category": "laticínios",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "de R$ 4,79 por Clube Lopes cada Folheto válido de 11 a 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Lopes Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0002",
++    "store_id": "6b159a5ce09b6af4fbe02f2b",
++    "product_name": "Café Tradicional",
++    "product_key": "cafe-tradicional",
++    "brand": "Melitta",
++    "unit": "500 g",
++    "price": 19.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "de R$ 22,99 por Cartão Lopes cada Folheto válido de 11 a 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Lopes Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0003",
++    "store_id": "6b159a5ce09b6af4fbe02f2b",
++    "product_name": "Café Extra Forte",
++    "product_key": "cafe-extra-forte",
++    "brand": "Melitta",
++    "unit": "500 g",
++    "price": 19.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "de R$ 22,99 por Cartão Lopes cada Folheto válido de 11 a 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Lopes Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0004",
++    "store_id": "6b159a5ce09b6af4fbe02f2b",
++    "product_name": "Bife Ancho Bovino",
++    "product_key": "bife-ancho-bovino",
++    "brand": "Maturatta",
++    "unit": "1 kg",
++    "price": 52.9,
++    "category": "açougue",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "Folheto válido de 11 a 12/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Lopes Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0005",
++    "store_id": "6b159a5ce09b6af4fbe02f2b",
++    "product_name": "Fraldinha Bovina Resfriada",
++    "product_key": "fraldinha-bovina-resfriada",
++    "brand": "Friboi",
++    "unit": "1 kg",
++    "price": 44.9,
++    "category": "açougue",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "Folheto válido de 11 a 12/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Lopes Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0006",
++    "store_id": "6b159a5ce09b6af4fbe02f2c",
++    "product_name": "Leite Longa Vida",
++    "product_key": "leite-longa-vida",
++    "brand": "Italac",
++    "unit": "1 L",
++    "price": 4.49,
++    "category": "laticínios",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "cada Folheto válido de 11 a 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Extra",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0007",
++    "store_id": "6b159a5ce09b6af4fbe02f2c",
++    "product_name": "Açúcar Refinado",
++    "product_key": "acucar-refinado",
++    "brand": "União",
++    "unit": "1 kg",
++    "price": 3.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "cada Folheto válido de 11 a 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Extra",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0008",
++    "store_id": "6b159a5ce09b6af4fbe02f2c",
++    "product_name": "Ovo Branco",
++    "product_key": "ovo-branco",
++    "brand": null,
++    "unit": "20 unidades",
++    "price": 11.99,
++    "category": "alimentos",
++    "packaging": "pack",
++    "pack_quantity": 20,
++    "offer_until": "2026-12-12",
++    "notes": "cada Folheto válido de 11 a 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Extra",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0009",
++    "store_id": "6b159a5ce09b6af4fbe02f2c",
++    "product_name": "Arroz Branco Tipo 1",
++    "product_key": "arroz-branco-tipo-1",
++    "brand": "Camil",
++    "unit": "5 kg",
++    "price": 19.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "cada Folheto válido de 11 a 12/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Extra",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0010",
++    "store_id": "6b159a5ce09b6af4fbe02f2c",
++    "product_name": "Acém Bovino com Osso",
++    "product_key": "acem-bovino-com-osso",
++    "brand": null,
++    "unit": "1 kg",
++    "price": 34.9,
++    "category": "açougue",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-13",
++    "notes": "Folheto válido de 11 a 13/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Extra",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0011",
++    "store_id": "6b159a5ce09b6af4fbe02f2d",
++    "product_name": "Arroz Branco Tipo 1",
++    "product_key": "arroz-branco-tipo-1",
++    "brand": "Camil",
++    "unit": "5 kg",
++    "price": 18.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-13",
++    "notes": "de R$ 19,99 por no App Meu Assaí Folheto válido de 11 a 13/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Assaí Atacadista",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0012",
++    "store_id": "6b159a5ce09b6af4fbe02f2d",
++    "product_name": "Café",
++    "product_key": "cafe",
++    "brand": "Três Corações",
++    "unit": "500 g",
++    "price": 22.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-13",
++    "notes": "de R$ 24,99 por no App Meu Assaí Folheto válido de 11 a 13/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Assaí Atacadista",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0013",
++    "store_id": "6b159a5ce09b6af4fbe02f2d",
++    "product_name": "Macarrão",
++    "product_key": "macarrao",
++    "brand": "Adria",
++    "unit": "500 g",
++    "price": 2.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-13",
++    "notes": "de R$ 3,29 por no App Meu Assaí Folheto válido de 11 a 13/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Assaí Atacadista",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0014",
++    "store_id": "6b159a5ce09b6af4fbe02f2d",
++    "product_name": "Farofa",
++    "product_key": "farofa",
++    "brand": "Yoki",
++    "unit": "400 g",
++    "price": 6.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-13",
++    "notes": "de R$ 7,49 por no App Meu Assaí Folheto válido de 11 a 13/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Assaí Atacadista",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0015",
++    "store_id": "6b159a5ce09b6af4fbe02f2d",
++    "product_name": "Leite Condensado",
++    "product_key": "leite-condensado",
++    "brand": "Moça",
++    "unit": "395 g",
++    "price": 7.99,
++    "category": "laticínios",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-13",
++    "notes": "de R$ 8,49 por no App Meu Assaí Folheto válido de 11 a 13/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Assaí Atacadista",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0016",
++    "store_id": "6b159a5ce09b6af4fbe02f2e",
++    "product_name": "Arroz Branco Tipo 1",
++    "product_key": "arroz-branco-tipo-1",
++    "brand": "Solito",
++    "unit": "5 kg",
++    "price": 17.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-15",
++    "notes": "preço Cartão Chama; preço normal R$ 18,99; Tabloide de Ofertas da Rede válido de 09 a 15/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Chama Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0017",
++    "store_id": "6b159a5ce09b6af4fbe02f2e",
++    "product_name": "Azeite Oliva Extra Virgem",
++    "product_key": "azeite-oliva-extra-virgem",
++    "brand": "Andorinha",
++    "unit": "500 ml",
++    "price": 22.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-15",
++    "notes": "preço Cartão Chama; preço normal R$ 25,99; Tabloide de Ofertas da Rede válido de 09 a 15/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Chama Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0018",
++    "store_id": "6b159a5ce09b6af4fbe02f2e",
++    "product_name": "Maionese Tradicional",
++    "product_key": "maionese-tradicional",
++    "brand": "Hellmann's",
++    "unit": "500 g",
++    "price": 7.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-15",
++    "notes": "preço Cartão Chama; preço normal R$ 8,99; Tabloide de Ofertas da Rede válido de 09 a 15/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Chama Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0019",
++    "store_id": "6b159a5ce09b6af4fbe02f2e",
++    "product_name": "Café em Pó",
++    "product_key": "cafe-em-po",
++    "brand": "União",
++    "unit": "500 g",
++    "price": 17.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-15",
++    "notes": "preço Cartão Chama; preço normal R$ 19,99; Tabloide de Ofertas da Rede válido de 09 a 15/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Chama Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0020",
++    "store_id": "6b159a5ce09b6af4fbe02f2e",
++    "product_name": "Leite Condensado Semidesnatado",
++    "product_key": "leite-condensado-semidesnatado",
++    "brand": "Campos do Jordão",
++    "unit": "395 g",
++    "price": 4.29,
++    "category": "laticínios",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-15",
++    "notes": "preço Cartão Chama; preço normal R$ 4,99; Tabloide de Ofertas da Rede válido de 09 a 15/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Chama Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0021",
++    "store_id": "6b15b3a7c72fbea081a42adf",
++    "product_name": "Creatina Monohidratada Pura",
++    "product_key": "creatina-monohidratada-pura",
++    "brand": "Hardcore",
++    "unit": "300g",
++    "price": 55.73,
++    "category": null,
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-14",
++    "notes": "Black do Dia Drogasil 08-14/12/2026 (ultimo dia 14/12). Sem cupom anunciado. Precos do site drogasil.com.br em 12/12/2026, sem CEP/login; podem variar por regiao/estoque. de R$ 79,98; era R$ 55,75 em 11/12.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Drogasil",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0022",
++    "store_id": "6b15b3a7c72fbea081a42adf",
++    "product_name": "Creatina Monohidratada Pura",
++    "product_key": "creatina-monohidratada-pura",
++    "brand": "Max Titanium",
++    "unit": "300g",
++    "price": 59.9,
++    "category": null,
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-14",
++    "notes": "Black do Dia Drogasil 08-14/12/2026 (ultimo dia 14/12). Sem cupom anunciado. Precos do site drogasil.com.br em 12/12/2026, sem CEP/login; podem variar por regiao/estoque. sem desconto exibido; era R$ 47,19 em 11/12.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Drogasil",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0023",
++    "store_id": "6b15a7ae7dbfcd03a250cad2",
++    "product_name": "Chocottone",
++    "product_key": "chocottone",
++    "brand": "Bauducco",
++    "unit": "5,448 kg",
++    "price": 270.25,
++    "category": "padaria",
++    "packaging": "pack",
++    "pack_quantity": 6,
++    "offer_until": null,
++    "notes": "Preço do site bauducco.com.br em 06/12/2026: R$ 317.94 a caixa (R$ 52,99/unidade). Cupom 1272100017469 de 15% aplicado. Compra mínima R$ 300; frete grátis em SP acima de R$ 999.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Bauducco",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0024",
++    "store_id": "6b15a7ae7dbfcd03a250cad2",
++    "product_name": "Chocottone",
++    "product_key": "chocottone",
++    "brand": "Bauducco",
++    "unit": "10,896 kg",
++    "price": 509.9,
++    "category": "padaria",
++    "packaging": "pack",
++    "pack_quantity": 12,
++    "offer_until": null,
++    "notes": "Preço do site bauducco.com.br em 06/12/2026: R$ 599.88 a caixa (R$ 49,99/unidade). Cupom 1272100017469 de 15% aplicado. Compra mínima R$ 300; frete grátis em SP acima de R$ 999.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Bauducco",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0025",
++    "store_id": "6b15a7ae7dbfcd03a250cad2",
++    "product_name": "Cesta 15 Itens",
++    "product_key": "cesta-15-itens",
++    "brand": "Bauducco",
++    "unit": "11,826 kg",
++    "price": 509.95,
++    "category": "alimentos",
++    "packaging": "pack",
++    "pack_quantity": 6,
++    "offer_until": null,
++    "notes": "Preço do site bauducco.com.br em 06/12/2026: R$ 599.94 a caixa (R$ 99,99/unidade). Cupom 1272100017469 de 15% aplicado. Compra mínima R$ 300; frete grátis em SP acima de R$ 999.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Bauducco",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0026",
++    "store_id": "6b15a7ae7dbfcd03a250cad2",
++    "product_name": "Panettone Lata",
++    "product_key": "panettone-lata",
++    "brand": "Bauducco",
++    "unit": "4,5 kg",
++    "price": 377.35,
++    "category": "padaria",
++    "packaging": "pack",
++    "pack_quantity": 6,
++    "offer_until": null,
++    "notes": "Preço do site bauducco.com.br em 06/12/2026: R$ 443.94 a caixa (R$ 73,99/unidade). Cupom 1272100017469 de 15% aplicado. Compra mínima R$ 300; frete grátis em SP acima de R$ 999.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Bauducco",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0027",
++    "store_id": "6b15a7ae7dbfcd03a250cad2",
++    "product_name": "Cesta 20 Itens",
++    "product_key": "cesta-20-itens",
++    "brand": "Bauducco",
++    "unit": "8,265 kg",
++    "price": 356.97,
++    "category": "alimentos",
++    "packaging": "pack",
++    "pack_quantity": 3,
++    "offer_until": null,
++    "notes": "Preço do site bauducco.com.br em 06/12/2026: R$ 419.97 a caixa (R$ 139,99/unidade). Cupom 1272100017469 de 15% aplicado. Compra mínima R$ 300; frete grátis em SP acima de R$ 999.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Bauducco",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0028",
++    "store_id": "6b16c64d7f35ebc0f4cdc47d",
++    "product_name": "Fralda Baby Descartável Mega P",
++    "product_key": "fralda-baby-descartavel-mega-p",
++    "brand": "Baby Sec",
++    "unit": "42 unidades",
++    "price": 29.99,
++    "category": "higiene",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-15",
++    "notes": "Folheto válido de 09 a 15/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Higas Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0029",
++    "store_id": "6b16c64d7f35ebc0f4cdc47d",
++    "product_name": "Fralda Baby Descartável Mega M",
++    "product_key": "fralda-baby-descartavel-mega-m",
++    "brand": "Baby Sec",
++    "unit": "38 unidades",
++    "price": 29.99,
++    "category": "higiene",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-15",
++    "notes": "Folheto válido de 09 a 15/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Higas Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0030",
++    "store_id": "6b16c64d7f35ebc0f4cdc47d",
++    "product_name": "Fralda Baby Descartável Mega G",
++    "product_key": "fralda-baby-descartavel-mega-g",
++    "brand": "Baby Sec",
++    "unit": "32 unidades",
++    "price": 29.99,
++    "category": "higiene",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-15",
++    "notes": "Folheto válido de 09 a 15/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Higas Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0031",
++    "store_id": "6b16c64d7f35ebc0f4cdc47d",
++    "product_name": "Fralda Baby Descartável Mega XG",
++    "product_key": "fralda-baby-descartavel-mega-xg",
++    "brand": "Baby Sec",
++    "unit": "30 unidades",
++    "price": 29.99,
++    "category": "higiene",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-15",
++    "notes": "Folheto válido de 09 a 15/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Higas Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0032",
++    "store_id": "6b16c64d7f35ebc0f4cdc47d",
++    "product_name": "Fralda Baby Descartável Mega XXG",
++    "product_key": "fralda-baby-descartavel-mega-xxg",
++    "brand": "Baby Sec",
++    "unit": "28 unidades",
++    "price": 29.99,
++    "category": "higiene",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-15",
++    "notes": "Folheto válido de 09 a 15/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Higas Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0033",
++    "store_id": "6b16c64d7f35ebc0f4cdc47e",
++    "product_name": "Farofa Pronta Mandioca Temperada",
++    "product_key": "farofa-pronta-mandioca-temperada",
++    "brand": "Yoki",
++    "unit": "400 g",
++    "price": 3.68,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "cada; preço Meu Rossi (app/CPF); preço normal R$ 3,99 cada; limite de 4 un. por CPF Folheto válido só em 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Rossi Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0034",
++    "store_id": "6b16c64d7f35ebc0f4cdc47e",
++    "product_name": "Leite Condensado Integral",
++    "product_key": "leite-condensado-integral",
++    "brand": "Moça",
++    "unit": "395 g",
++    "price": 5.98,
++    "category": "laticínios",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "cada; preço Meu Rossi (app/CPF); preço normal R$ 6,89 cada; limite de 4 un. por CPF Folheto válido só em 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Rossi Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0035",
++    "store_id": "6b16c64d7f35ebc0f4cdc47e",
++    "product_name": "Molho de Tomate Tradicional",
++    "product_key": "molho-de-tomate-tradicional",
++    "brand": "Quero",
++    "unit": "240 g",
++    "price": 0.98,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "cada; preço Meu Rossi (app/CPF); preço normal R$ 1,19 cada; limite de 6 un. por CPF Folheto válido só em 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Rossi Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0036",
++    "store_id": "6b16c64d7f35ebc0f4cdc47e",
++    "product_name": "Óleo de Soja",
++    "product_key": "oleo-de-soja",
++    "brand": "Liza",
++    "unit": "900 ml",
++    "price": 5.99,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "cada; preço Meu Rossi (app/CPF); preço normal R$ 6,99 cada; limite por CPF não lido Folheto válido só em 12/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Rossi Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0037",
++    "store_id": "6b16c64d7f35ebc0f4cdc47e",
++    "product_name": "Creme de Avelã Cacau",
++    "product_key": "creme-de-avela-cacau",
++    "brand": "Nutella",
++    "unit": "350 g",
++    "price": 19.98,
++    "category": "alimentos",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": "2026-12-12",
++    "notes": "cada; preço Meu Rossi (app/CPF); preço normal R$ 23,90 cada; limite de 4 un. por CPF Folheto válido só em 12/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Rossi Supermercados",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0038",
++    "store_id": "6b16c64d7f35ebc0f4cdc47f",
++    "product_name": "Máscara Facial Detox Argila Verde",
++    "product_key": "mascara-facial-detox-argila-verde",
++    "brand": "Kokeshi",
++    "unit": "100 g",
++    "price": 27.99,
++    "category": "higiene",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": null,
++    "notes": "de R$ 43,09 por (-35% OFF) Ofertas do site drogaleste.com.br em 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "DrogaLeste",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0039",
++    "store_id": "6b16c64d7f35ebc0f4cdc47f",
++    "product_name": "Máscara Facial Clareadora Argila Branca",
++    "product_key": "mascara-facial-clareadora-argila-branca",
++    "brand": "Kokeshi",
++    "unit": "100 g",
++    "price": 27.99,
++    "category": "higiene",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": null,
++    "notes": "de R$ 43,09 por (-35% OFF) Ofertas do site drogaleste.com.br em 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "DrogaLeste",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0040",
++    "store_id": "6b16c64d7f35ebc0f4cdc47f",
++    "product_name": "Sabonete Facial Limpeza Profunda",
++    "product_key": "sabonete-facial-limpeza-profunda",
++    "brand": "Kokeshi",
++    "unit": "100 ml",
++    "price": 22.99,
++    "category": "higiene",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": null,
++    "notes": "de R$ 35,09 por (-34% OFF) Ofertas do site drogaleste.com.br em 12/12/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "DrogaLeste",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0041",
++    "store_id": "6b16c64d7f35ebc0f4cdc47f",
++    "product_name": "Sabonete Facial Vitamina C",
++    "product_key": "sabonete-facial-vitamina-c",
++    "brand": "Kokeshi",
++    "unit": "100 ml",
++    "price": 22.99,
++    "category": "higiene",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": null,
++    "notes": "de R$ 35,09 por (-34% OFF) Ofertas do site drogaleste.com.br em 12/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "DrogaLeste",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0042",
++    "store_id": "6b16c64d7f35ebc0f4cdc47f",
++    "product_name": "Hidratante Facial Vitamina C",
++    "product_key": "hidratante-facial-vitamina-c",
++    "brand": "Kokeshi",
++    "unit": "30 g",
++    "price": 24.99,
++    "category": "higiene",
++    "packaging": "individual",
++    "pack_quantity": 1,
++    "offer_until": null,
++    "notes": "de R$ 37,09 por (-33% OFF) Ofertas do site drogaleste.com.br em 12/12/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "DrogaLeste",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0043",
++    "store_id": "6b19fb951ab8c4c3b42f031a",
++    "product_name": "Kit Semanal 1",
++    "product_key": "kit-semanal-1",
++    "brand": "Big Meat",
++    "unit": "1 kit",
++    "price": 122,
++    "category": "açougue",
++    "packaging": "pack",
++    "pack_quantity": 1,
++    "offer_until": null,
++    "notes": "Bife, acém moído e em cubos, filé de frango e estrogonofe. Porções de 500 g embaladas a vácuo. Pedidos pelo WhatsApp (11) 95169-5429. Post Instagram 29/11/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Açougue Big Meat",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0044",
++    "store_id": "6b19fb951ab8c4c3b42f031a",
++    "product_name": "Kit Semanal 2",
++    "product_key": "kit-semanal-2",
++    "brand": "Big Meat",
++    "unit": "1 kit",
++    "price": 116,
++    "category": "açougue",
++    "packaging": "pack",
++    "pack_quantity": 1,
++    "offer_until": null,
++    "notes": "Linguiças, frango empanado e frango temperado. Porções de 500 g embaladas a vácuo. Pedidos pelo WhatsApp (11) 95169-5429. Post Instagram 29/11/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Açougue Big Meat",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0045",
++    "store_id": "6b19fb951ab8c4c3b42f031a",
++    "product_name": "Kit Semanal 3",
++    "product_key": "kit-semanal-3",
++    "brand": "Big Meat",
++    "unit": "1 kit",
++    "price": 114,
++    "category": "açougue",
++    "packaging": "pack",
++    "pack_quantity": 1,
++    "offer_until": null,
++    "notes": "Filé de frango, frango à passarinho temperado, coxa, estrogonofe, bife e acém em cubos. Porções de 500 g embaladas a vácuo. Pedidos pelo WhatsApp (11) 95169-5429. Post Instagram 29/11/2026.",
++    "status": "aprovado",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Açougue Big Meat",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0046",
++    "store_id": "6b19fb951ab8c4c3b42f031a",
++    "product_name": "Kit Semanal 4",
++    "product_key": "kit-semanal-4",
++    "brand": "Big Meat",
++    "unit": "1 kit",
++    "price": 116,
++    "category": "açougue",
++    "packaging": "pack",
++    "pack_quantity": 1,
++    "offer_until": null,
++    "notes": "Filé de frango, coxa, tulipa temperada, linguiça, pernil suíno sem osso, acém moído e bife. Porções de 500 g embaladas a vácuo. Pedidos pelo WhatsApp (11) 95169-5429. Post Instagram 29/11/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Açougue Big Meat",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  },
++  {
++    "id": "promo-0047",
++    "store_id": "6b19fb951ab8c4c3b42f031a",
++    "product_name": "Kit Semanal 5",
++    "product_key": "kit-semanal-5",
++    "brand": "Big Meat",
++    "unit": "1 kit",
++    "price": 118,
++    "category": "açougue",
++    "packaging": "pack",
++    "pack_quantity": 1,
++    "offer_until": null,
++    "notes": "Filé de frango, estrogonofe, tulipa temperada, bisteca, pernil suíno sem osso e bife. Porções de 500 g embaladas a vácuo. Pedidos pelo WhatsApp (11) 95169-5429. Post Instagram 29/11/2026.",
++    "status": "pendente",
++    "source": "amostra-carga-2026-12-12",
++    "store_name": "Açougue Big Meat",
++    "created_date": "2026-12-12T12:52:00-03:00",
++    "item_type": "",
++    "photo_uri": "",
++    "submitted_by_name": "muse"
++  }
++]
+\ No newline at end of file
+diff --git a/src/data/stores.json b/src/data/stores.json
+new file mode 100644
+index 0000000..010469e
+--- /dev/null
++++ b/src/data/stores.json
+@@ -0,0 +1,102 @@
++[
++  {
++    "id": "6b159a5ce09b6af4fbe02f2b",
++    "name": "Lopes Supermercados",
++    "type": "supermercado",
++    "city": "São Paulo",
++    "active": true,
++    "neighborhood": "",
++    "address": "",
++    "created_date": "2026-12-12T12:52:00-03:00"
++  },
++  {
++    "id": "6b159a5ce09b6af4fbe02f2c",
++    "name": "Extra",
++    "type": "supermercado",
++    "city": "São Paulo",
++    "active": true,
++    "neighborhood": "",
++    "address": "",
++    "created_date": "2026-12-12T12:52:00-03:00"
++  },
++  {
++    "id": "6b159a5ce09b6af4fbe02f2d",
++    "name": "Assaí Atacadista",
++    "type": "atacado",
++    "city": "São Paulo",
++    "active": true,
++    "neighborhood": "",
++    "address": "",
++    "created_date": "2026-12-12T12:52:00-03:00"
++  },
++  {
++    "id": "6b159a5ce09b6af4fbe02f2e",
++    "name": "Chama Supermercados",
++    "type": "supermercado",
++    "city": "São Paulo",
++    "active": true,
++    "neighborhood": "",
++    "address": "",
++    "created_date": "2026-12-12T12:52:00-03:00"
++  },
++  {
++    "id": "6b15b3a7c72fbea081a42adf",
++    "name": "Drogasil",
++    "type": "farmacia",
++    "city": "São Paulo",
++    "active": true,
++    "neighborhood": "",
++    "address": "",
++    "created_date": "2026-12-12T12:52:00-03:00"
++  },
++  {
++    "id": "6b15a7ae7dbfcd03a250cad2",
++    "name": "Bauducco",
++    "type": "outro",
++    "city": "São Paulo",
++    "active": true,
++    "neighborhood": "",
++    "address": "",
++    "created_date": "2026-12-12T12:52:00-03:00"
++  },
++  {
++    "id": "6b16c64d7f35ebc0f4cdc47d",
++    "name": "Higas Supermercados",
++    "type": "supermercado",
++    "city": "São Paulo",
++    "active": true,
++    "neighborhood": "",
++    "address": "",
++    "created_date": "2026-12-12T12:52:00-03:00"
++  },
++  {
++    "id": "6b16c64d7f35ebc0f4cdc47e",
++    "name": "Rossi Supermercados",
++    "type": "supermercado",
++    "city": "São Paulo",
++    "active": true,
++    "neighborhood": "",
++    "address": "",
++    "created_date": "2026-12-12T12:52:00-03:00"
++  },
++  {
++    "id": "6b16c64d7f35ebc0f4cdc47f",
++    "name": "DrogaLeste",
++    "type": "farmacia",
++    "city": "São Paulo",
++    "active": true,
++    "neighborhood": "",
++    "address": "",
++    "created_date": "2026-12-12T12:52:00-03:00"
++  },
++  {
++    "id": "6b19fb951ab8c4c3b42f031a",
++    "name": "Açougue Big Meat",
++    "type": "acougue",
++    "city": "São Paulo",
++    "active": true,
++    "neighborhood": "",
++    "address": "",
++    "created_date": "2026-12-12T12:52:00-03:00"
++  }
++]
+\ No newline at end of file
+diff --git a/src/lib/app-params.js b/src/lib/app-params.js
+index 87cc3d3..9733f47 100644
+--- a/src/lib/app-params.js
++++ b/src/lib/app-params.js
+@@ -1,4 +1,3 @@
+-import { getAccessToken } from "@base44/sdk";
+ 
+ const isBrowser = typeof window !== "undefined";
+ 
+@@ -14,7 +13,7 @@ export function getAppParams() {
+   if (isClearAccessTokenRequested()) clearStoredAccessToken();
+   return {
+     appId: import.meta.env.VITE_BASE44_APP_ID,
+-    token: isBrowser ? getAccessToken() : null,
++    token: null, // modo local: sem token do Base44
+     functionsVersion: (isBrowser && new URLSearchParams(window.location.search).get("functions_version")?.trim()) || import.meta.env.VITE_BASE44_FUNCTIONS_VERSION,
+     appBaseUrl: import.meta.env.VITE_BASE44_APP_BASE_URL,
+   };
+diff --git a/src/lib/auth-middleware.js b/src/lib/auth-middleware.js
+index 53c2aab..7ef8ed2 100644
+--- a/src/lib/auth-middleware.js
++++ b/src/lib/auth-middleware.js
+@@ -1,4 +1,4 @@
+-import { createClientFromRequest, getAccessToken } from "@base44/sdk";
++import { localClient } from "@/lib/local-client";
+ import { createMiddleware } from "@tanstack/react-start";
+ import { getRequest, setResponseStatus } from "@tanstack/react-start/server";
+ 
+@@ -9,7 +9,7 @@ import { getRequest, setResponseStatus } from "@tanstack/react-start/server";
+ // visitor's Authorization header makes the client act as that visitor.
+ const withGetBase44 = (next, request = getRequest()) => {
+   let client;
+-  return next({ context: { getBase44: () => (client ??= createClientFromRequest(request)) } });
++  return next({ context: { getBase44: () => (client ??= localClient) } });
+ };
+ 
+ // Applied to every server function by src/start.js: sends the visitor's Base44
+@@ -17,7 +17,7 @@ const withGetBase44 = (next, request = getRequest()) => {
+ // access rules apply). Anonymous visitors send nothing and get an anonymous client.
+ export const authMiddleware = createMiddleware({ type: "function" })
+   .client(async ({ next }) => {
+-    const token = typeof window === "undefined" ? null : getAccessToken();
++    const token = null; // modo local: sem token do Base44
+     return next({ headers: token ? { Authorization: `Bearer ${token}` } : {} });
+   })
+   .server(({ next }) => withGetBase44(next));
+diff --git a/src/lib/local-client.js b/src/lib/local-client.js
+new file mode 100644
+index 0000000..a74b695
+--- /dev/null
++++ b/src/lib/local-client.js
+@@ -0,0 +1,141 @@
++// Cliente local que substitui o @base44/sdk: mesma superfície usada pelo app
++// (entities/auth/integrations/asServiceRole), mas lendo arquivos JSON em
++// src/data/. Escrita fica em memória durante a sessão (reiniciar volta à
++// amostra). Para trocar a amostra pela carga completa, substitua os JSON.
++import storesData from "@/data/stores.json";
++import promocoesData from "@/data/promocoes.json";
++import folhetosData from "@/data/folhetos.json";
++
++const LOCAL_USER = {
++  id: "local-curador",
++  email: "curador@localhost",
++  full_name: "Curador local",
++  role: "admin",
++  is_curator: true,
++};
++
++const db = {
++  Store: structuredClone(storesData),
++  PriceCapture: structuredClone(promocoesData),
++  Flyer: structuredClone(folhetosData),
++  User: [LOCAL_USER],
++};
++
++let seq = 10000;
++const nextId = (prefix) => `${prefix}-local-${++seq}`;
++
++function matchValue(value, cond) {
++  if (cond && typeof cond === "object" && !Array.isArray(cond)) {
++    if ("$gte" in cond) return value != null && value >= cond.$gte;
++    if ("$lte" in cond) return value != null && value <= cond.$lte;
++    if ("$in" in cond) return cond.$in.includes(value);
++    if ("$exists" in cond) return cond.$exists ? value !== undefined : value === undefined;
++    return false;
++  }
++  return value === cond;
++}
++
++function matches(item, query = {}) {
++  return Object.entries(query).every(([key, cond]) => {
++    if (key === "$or") return cond.some((sub) => matches(item, sub));
++    if (key === "$and") return cond.every((sub) => matches(item, sub));
++    return matchValue(item[key], cond);
++  });
++}
++
++function applyOptions(items, { sort, limit } = {}) {
++  let out = [...items];
++  if (sort) {
++    const desc = sort.startsWith("-");
++    const field = desc ? sort.slice(1) : sort;
++    out.sort((a, b) => {
++      const va = a[field] ?? "";
++      const vb = b[field] ?? "";
++      return (va < vb ? -1 : va > vb ? 1 : 0) * (desc ? -1 : 1);
++    });
++  }
++  if (limit) out = out.slice(0, limit);
++  return out;
++}
++
++function entityApi(name) {
++  const rows = () => db[name];
++  return {
++    async list(options) {
++      const items = applyOptions(rows(), options);
++      return { items, total: items.length };
++    },
++    async filter(query = {}, options) {
++      const items = applyOptions(rows().filter((item) => matches(item, query)), options);
++      return { items, total: items.length };
++    },
++    async count(query = {}) {
++      return rows().filter((item) => matches(item, query)).length;
++    },
++    async get(id) {
++      const item = rows().find((row) => row.id === id);
++      if (!item) throw Object.assign(new Error("Não encontrado"), { status: 404 });
++      return item;
++    },
++    async create(data) {
++      const item = { id: nextId(name.toLowerCase()), created_date: new Date().toISOString(), ...data };
++      rows().push(item);
++      return item;
++    },
++    async bulkCreate(list) {
++      const created = [];
++      for (const data of list) created.push(await this.create(data));
++      return created;
++    },
++    async update(id, data) {
++      const item = await this.get(id);
++      Object.assign(item, data);
++      return item;
++    },
++    async delete(id) {
++      const idx = rows().findIndex((row) => row.id === id);
++      if (idx >= 0) rows().splice(idx, 1);
++      return { deleted: idx >= 0 };
++    },
++  };
++}
++
++const entities = {
++  Store: entityApi("Store"),
++  PriceCapture: entityApi("PriceCapture"),
++  Flyer: entityApi("Flyer"),
++  User: entityApi("User"),
++};
++
++const notSupported = async () => {
++  throw new Error("Operação não disponível no modo local (sem Base44).");
++};
++
++export const localClient = {
++  entities,
++  asServiceRole: { entities },
++  auth: {
++    hasToken: () => true,
++    me: async () => LOCAL_USER,
++    setToken: () => {},
++    logout: () => {},
++    redirectToLogin: () => {},
++    loginWithProvider: notSupported,
++    register: notSupported,
++    verifyOtp: notSupported,
++    resendOtp: notSupported,
++    resetPassword: notSupported,
++    resetPasswordRequest: notSupported,
++  },
++  integrations: {
++    Core: {
++      UploadPublicFile: notSupported,
++      UploadPrivateFile: notSupported,
++      CreateFileSignedUrl: notSupported,
++    },
++  },
++  mcp: {
++    getConsentInfo: notSupported,
++    respondToConsent: notSupported,
++  },
++};

@@ -1,0 +1,63 @@
+diff --git a/src/lib/local-client.js b/src/lib/local-client.js
+index a74b695..0b00e21 100644
+--- a/src/lib/local-client.js
++++ b/src/lib/local-client.js
+@@ -1,7 +1,7 @@
+ // Cliente local que substitui o @base44/sdk: mesma superfície usada pelo app
+ // (entities/auth/integrations/asServiceRole), mas lendo arquivos JSON em
+-// src/data/. Escrita fica em memória durante a sessão (reiniciar volta à
+-// amostra). Para trocar a amostra pela carga completa, substitua os JSON.
++// src/data/. No servidor local, escrita persiste de volta nos JSON.
++// Para trocar a amostra pela carga completa, substitua os JSON.
+ import storesData from "@/data/stores.json";
+ import promocoesData from "@/data/promocoes.json";
+ import folhetosData from "@/data/folhetos.json";
+@@ -14,6 +14,26 @@ const LOCAL_USER = {
+   is_curator: true,
+ };
+ 
++// Persistência: no servidor (dev local), cada escrita grava o JSON de volta
++// em src/data/. No navegador, fica só em memória e o servidor é a fonte.
++const isServer = typeof window === "undefined";
++const FILES = { Store: "stores.json", PriceCapture: "promocoes.json", Flyer: "folhetos.json" };
++let fsMod = null;
++let pathMod = null;
++async function persist(name) {
++  if (!isServer || !FILES[name]) return;
++  try {
++    fsMod ??= await import("node:fs");
++    pathMod ??= await import("node:path");
++    const file = pathMod.join(process.cwd(), "src", "data", FILES[name]);
++    const tmp = `${file}.tmp`;
++    fsMod.writeFileSync(tmp, JSON.stringify(db[name], null, 2) + "\n", "utf8");
++    fsMod.renameSync(tmp, file);
++  } catch (error) {
++    console.error(`[local-db] falha ao persistir ${FILES[name]}:`, error);
++  }
++}
++
+ const db = {
+   Store: structuredClone(storesData),
+   PriceCapture: structuredClone(promocoesData),
+@@ -80,6 +100,7 @@ function entityApi(name) {
+     async create(data) {
+       const item = { id: nextId(name.toLowerCase()), created_date: new Date().toISOString(), ...data };
+       rows().push(item);
++      await persist(name);
+       return item;
+     },
+     async bulkCreate(list) {
+@@ -90,11 +111,13 @@ function entityApi(name) {
+     async update(id, data) {
+       const item = await this.get(id);
+       Object.assign(item, data);
++      await persist(name);
+       return item;
+     },
+     async delete(id) {
+       const idx = rows().findIndex((row) => row.id === id);
+       if (idx >= 0) rows().splice(idx, 1);
++      if (idx >= 0) await persist(name);
+       return { deleted: idx >= 0 };
+     },
+   };

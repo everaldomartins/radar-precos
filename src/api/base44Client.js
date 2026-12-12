@@ -1,6 +1,5 @@
-import { createClient } from "@base44/sdk";
-import { getAppParams } from "@/lib/app-params";
+// Modo local: sem Base44. O cliente lê os JSON em src/data/ mantendo a mesma
+// interface que as telas já usam. Ver src/lib/local-client.js.
+import { localClient } from "@/lib/local-client";
 
-const { appId, token, functionsVersion, appBaseUrl } = getAppParams();
-
-export const base44 = createClient({ appId, token: token ?? undefined, functionsVersion, serverUrl: "", appBaseUrl });
+export const base44 = localClient;
