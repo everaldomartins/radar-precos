@@ -18,14 +18,42 @@ const LOCAL_USER = {
 // em src/data/. No navegador, fica só em memória e o servidor é a fonte.
 const isServer = typeof window === "undefined";
 const FILES = { Store: "stores.json", PriceCapture: "promocoes.json", Flyer: "folhetos.json" };
+
+async function dataDir(fs, path) {
+  if (process.env.LOCAL_DATA_DIR) return process.env.LOCAL_DATA_DIR;
+  let dir = process.cwd();
+  for (let i = 0; i < 8; i++) {
+    if (fs.existsSync(path.join(dir, "package.json"))) return path.join(dir, "src", "data");
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  return path.join(process.cwd(), "src", "data");
+}
+
 let fsMod = null;
 let pathMod = null;
 async function persist(name) {
-  if (!isServer || !FILES[name]) return;
+  if (!FILES[name]) return;
+  if (!isServer) {
+    // Escrita feita no navegador: manda a coleção para o servidor gravar.
+    try {
+      await fetch("/api/local-db", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ entity: name, rows: db[name] }),
+      });
+    } catch (error) {
+      console.error(`[local-db] falha ao persistir ${FILES[name]}:`, error);
+    }
+    return;
+  }
   try {
     fsMod ??= await import("node:fs");
     pathMod ??= await import("node:path");
-    const file = pathMod.join(process.cwd(), "src", "data", FILES[name]);
+    const dir = await dataDir(fsMod, pathMod);
+    fsMod.mkdirSync(dir, { recursive: true });
+    const file = pathMod.join(dir, FILES[name]);
     const tmp = `${file}.tmp`;
     fsMod.writeFileSync(tmp, JSON.stringify(db[name], null, 2) + "\n", "utf8");
     fsMod.renameSync(tmp, file);

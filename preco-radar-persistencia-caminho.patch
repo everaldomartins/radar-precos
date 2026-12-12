@@ -1,0 +1,60 @@
+diff --git a/src/lib/local-client.js b/src/lib/local-client.js
+index 84a8f53..b4533ea 100644
+--- a/src/lib/local-client.js
++++ b/src/lib/local-client.js
+@@ -18,6 +18,19 @@ const LOCAL_USER = {
+ // em src/data/. No navegador, fica só em memória e o servidor é a fonte.
+ const isServer = typeof window === "undefined";
+ const FILES = { Store: "stores.json", PriceCapture: "promocoes.json", Flyer: "folhetos.json" };
++
++async function dataDir(fs, path) {
++  if (process.env.LOCAL_DATA_DIR) return process.env.LOCAL_DATA_DIR;
++  let dir = process.cwd();
++  for (let i = 0; i < 8; i++) {
++    if (fs.existsSync(path.join(dir, "package.json"))) return path.join(dir, "src", "data");
++    const parent = path.dirname(dir);
++    if (parent === dir) break;
++    dir = parent;
++  }
++  return path.join(process.cwd(), "src", "data");
++}
++
+ let fsMod = null;
+ let pathMod = null;
+ async function persist(name) {
+@@ -38,7 +51,9 @@ async function persist(name) {
+   try {
+     fsMod ??= await import("node:fs");
+     pathMod ??= await import("node:path");
+-    const file = pathMod.join(process.cwd(), "src", "data", FILES[name]);
++    const dir = await dataDir(fsMod, pathMod);
++    fsMod.mkdirSync(dir, { recursive: true });
++    const file = pathMod.join(dir, FILES[name]);
+     const tmp = `${file}.tmp`;
+     fsMod.writeFileSync(tmp, JSON.stringify(db[name], null, 2) + "\n", "utf8");
+     fsMod.renameSync(tmp, file);
+diff --git a/src/routes/api/local-db.js b/src/routes/api/local-db.js
+index 80d10b1..6e7cabe 100644
+--- a/src/routes/api/local-db.js
++++ b/src/routes/api/local-db.js
+@@ -16,7 +16,19 @@ export const Route = createFileRoute("/api/local-db")({
+         }
+         const fs = await import("node:fs");
+         const path = await import("node:path");
+-        const target = path.join(process.cwd(), "src", "data", file);
++        let dir = process.env.LOCAL_DATA_DIR;
++        if (!dir) {
++          let cur = process.cwd();
++          for (let i = 0; i < 8; i++) {
++            if (fs.existsSync(path.join(cur, "package.json"))) { dir = path.join(cur, "src", "data"); break; }
++            const parent = path.dirname(cur);
++            if (parent === cur) break;
++            cur = parent;
++          }
++          dir ??= path.join(process.cwd(), "src", "data");
++        }
++        fs.mkdirSync(dir, { recursive: true });
++        const target = path.join(dir, file);
+         const tmp = `${target}.tmp`;
+         fs.writeFileSync(tmp, JSON.stringify(rows, null, 2) + "\n", "utf8");
+         fs.renameSync(tmp, target);

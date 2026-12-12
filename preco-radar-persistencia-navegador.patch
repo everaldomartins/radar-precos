@@ -1,0 +1,58 @@
+diff --git a/src/lib/local-client.js b/src/lib/local-client.js
+index 0b00e21..84a8f53 100644
+--- a/src/lib/local-client.js
++++ b/src/lib/local-client.js
+@@ -21,7 +21,20 @@ const FILES = { Store: "stores.json", PriceCapture: "promocoes.json", Flyer: "fo
+ let fsMod = null;
+ let pathMod = null;
+ async function persist(name) {
+-  if (!isServer || !FILES[name]) return;
++  if (!FILES[name]) return;
++  if (!isServer) {
++    // Escrita feita no navegador: manda a coleção para o servidor gravar.
++    try {
++      await fetch("/api/local-db", {
++        method: "POST",
++        headers: { "content-type": "application/json" },
++        body: JSON.stringify({ entity: name, rows: db[name] }),
++      });
++    } catch (error) {
++      console.error(`[local-db] falha ao persistir ${FILES[name]}:`, error);
++    }
++    return;
++  }
+   try {
+     fsMod ??= await import("node:fs");
+     pathMod ??= await import("node:path");
+diff --git a/src/routes/api/local-db.js b/src/routes/api/local-db.js
+new file mode 100644
+--- /dev/null
++++ b/src/routes/api/local-db.js
+@@ -0,0 +1,27 @@
++import { createFileRoute } from "@tanstack/react-router";
++
++// Persistência local: recebe a coleção inteira do cliente (navegador) e
++// grava no arquivo JSON correspondente em src/data/. Só faz sentido no
++// dev local; em produção esta rota não deve ser exposta.
++const FILES = { Store: "stores.json", PriceCapture: "promocoes.json", Flyer: "folhetos.json" };
++
++export const Route = createFileRoute("/api/local-db")({
++  server: {
++    handlers: {
++      POST: async ({ request }) => {
++        const { entity, rows } = await request.json().catch(() => ({}));
++        const file = FILES[entity];
++        if (!file || !Array.isArray(rows)) {
++          return Response.json({ error: "Entidade ou dados inválidos." }, { status: 400 });
++        }
++        const fs = await import("node:fs");
++        const path = await import("node:path");
++        const target = path.join(process.cwd(), "src", "data", file);
++        const tmp = `${target}.tmp`;
++        fs.writeFileSync(tmp, JSON.stringify(rows, null, 2) + "\n", "utf8");
++        fs.renameSync(tmp, target);
++        return Response.json({ ok: true, entity, total: rows.length });
++      },
++    },
++  },
++});
