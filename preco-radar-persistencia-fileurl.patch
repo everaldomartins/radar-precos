@@ -1,0 +1,40 @@
+diff --git a/src/lib/local-client.js b/src/lib/local-client.js
+index b4533ea..1f7c467 100644
+--- a/src/lib/local-client.js
++++ b/src/lib/local-client.js
+@@ -52,11 +52,12 @@ async function persist(name) {
+     fsMod ??= await import("node:fs");
+     pathMod ??= await import("node:path");
+     const dir = await dataDir(fsMod, pathMod);
+-    fsMod.mkdirSync(dir, { recursive: true });
++    const { pathToFileURL } = await import("node:url");
++    fsMod.mkdirSync(pathToFileURL(dir), { recursive: true });
+     const file = pathMod.join(dir, FILES[name]);
+     const tmp = `${file}.tmp`;
+-    fsMod.writeFileSync(tmp, JSON.stringify(db[name], null, 2) + "\n", "utf8");
+-    fsMod.renameSync(tmp, file);
++    fsMod.writeFileSync(pathToFileURL(tmp), JSON.stringify(db[name], null, 2) + "\n", "utf8");
++    fsMod.renameSync(pathToFileURL(tmp), pathToFileURL(file));
+   } catch (error) {
+     console.error(`[local-db] falha ao persistir ${FILES[name]}:`, error);
+   }
+diff --git a/src/routes/api/local-db.js b/src/routes/api/local-db.js
+index 6e7cabe..ef23967 100644
+--- a/src/routes/api/local-db.js
++++ b/src/routes/api/local-db.js
+@@ -27,11 +27,12 @@ export const Route = createFileRoute("/api/local-db")({
+           }
+           dir ??= path.join(process.cwd(), "src", "data");
+         }
+-        fs.mkdirSync(dir, { recursive: true });
++        const { pathToFileURL } = await import("node:url");
++        fs.mkdirSync(pathToFileURL(dir), { recursive: true });
+         const target = path.join(dir, file);
+         const tmp = `${target}.tmp`;
+-        fs.writeFileSync(tmp, JSON.stringify(rows, null, 2) + "\n", "utf8");
+-        fs.renameSync(tmp, target);
++        fs.writeFileSync(pathToFileURL(tmp), JSON.stringify(rows, null, 2) + "\n", "utf8");
++        fs.renameSync(pathToFileURL(tmp), pathToFileURL(target));
+         return Response.json({ ok: true, entity, total: rows.length });
+       },
+     },

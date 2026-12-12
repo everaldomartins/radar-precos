@@ -27,11 +27,12 @@ export const Route = createFileRoute("/api/local-db")({
           }
           dir ??= path.join(process.cwd(), "src", "data");
         }
-        fs.mkdirSync(dir, { recursive: true });
+        const { pathToFileURL } = await import("node:url");
+        fs.mkdirSync(pathToFileURL(dir), { recursive: true });
         const target = path.join(dir, file);
         const tmp = `${target}.tmp`;
-        fs.writeFileSync(tmp, JSON.stringify(rows, null, 2) + "\n", "utf8");
-        fs.renameSync(tmp, target);
+        fs.writeFileSync(pathToFileURL(tmp), JSON.stringify(rows, null, 2) + "\n", "utf8");
+        fs.renameSync(pathToFileURL(tmp), pathToFileURL(target));
         return Response.json({ ok: true, entity, total: rows.length });
       },
     },

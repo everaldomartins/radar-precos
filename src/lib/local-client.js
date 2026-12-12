@@ -52,11 +52,12 @@ async function persist(name) {
     fsMod ??= await import("node:fs");
     pathMod ??= await import("node:path");
     const dir = await dataDir(fsMod, pathMod);
-    fsMod.mkdirSync(dir, { recursive: true });
+    const { pathToFileURL } = await import("node:url");
+    fsMod.mkdirSync(pathToFileURL(dir), { recursive: true });
     const file = pathMod.join(dir, FILES[name]);
     const tmp = `${file}.tmp`;
-    fsMod.writeFileSync(tmp, JSON.stringify(db[name], null, 2) + "\n", "utf8");
-    fsMod.renameSync(tmp, file);
+    fsMod.writeFileSync(pathToFileURL(tmp), JSON.stringify(db[name], null, 2) + "\n", "utf8");
+    fsMod.renameSync(pathToFileURL(tmp), pathToFileURL(file));
   } catch (error) {
     console.error(`[local-db] falha ao persistir ${FILES[name]}:`, error);
   }
